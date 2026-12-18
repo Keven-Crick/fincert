@@ -4,6 +4,7 @@ type: software
 title: "fincert: Certified YES/NO Answers for Finite Combinatorial Claims"
 version: "0.2.0"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25395376"
 license: Apache-2.0
 authors:
   - family-names: "Crick"

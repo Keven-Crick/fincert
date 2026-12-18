@@ -1,5 +1,7 @@
 # fincert 0.2.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25395376.svg)](https://doi.org/10.5281/zenodo.25395376) · **Zenodo (PDF + archive):** [10.5281/zenodo.25395376](https://zenodo.org/records/25395376) (Concept DOI: [10.5281/zenodo.25390354](https://doi.org/10.5281/zenodo.25390354)) · **Writeup:** [kevencrick.com/p/fincert/](https://kevencrick.com/p/fincert/)
+
 **fincert** turns a finite claim ("there is no object of size n with property P") into a
 certificate bundle that anyone can re-check without trusting the solver that produced it.
 
