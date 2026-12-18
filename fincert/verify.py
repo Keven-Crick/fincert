@@ -5,6 +5,8 @@ evaluators (AP sums; bitmask graph checks with a branch-and-bound triangle-free 
 canonical-form check) and its own re-derivation of the case plan from SPEC.json. It re-runs the
 verified checker `cake_lpr` on every UNSAT case and trusts no verdict string stored in the bundle.
 
+Bundles of the `indep` family are handed to the separate verifier `fincert/indep_check.py`.
+
 Levels: L0 integrity (SHA256SUMS: no missing, changed or unlisted file); L1 witnesses; L2 coverage
 (exact case plan, cube units, dual-encoding agreement); L3 every UNSAT case re-checked by cake_lpr.
 """
@@ -355,6 +357,9 @@ def judge(ev, tx):
 
 
 def verify(bundle, cake=None, heap=4096, stack=1024, as_mb=12288, level="L3"):
+    if json.load(open(os.path.join(bundle, "SPEC.json"))).get("plugin") == "indep":
+        from .indep_check import verify_indep
+        return verify_indep(bundle, cake, heap, stack, as_mb, level)
     ev = load_evidence(bundle)
     tx = {}
     if level == "L3":

@@ -30,3 +30,16 @@ All measurements below are lower bounds, with timeouts counted at their caps:
 - **Projected cost for f₃,₄(20), dual encoding plus checking:** at least 46 CPU-hours and at least
   260 GB of LRAT per encoding. That exceeded our budget, so we did not attempt the run.
 - **We make no claim about the value of f₃,₄(20).**
+
+## Borsuk bundles (0.2.0): sizes and cost
+
+Per-anchor cost on one core (CaDiCaL plus one `cake_lpr` check at build time, and one more at verification):
+
+| d | UNSAT proofs | CNF total | LRAT total | Solver | Checker |
+|---|---|---|---|---|---|
+| 65 | 795 | 55.1 MB | 735.0 MB | 68 s | 44 s |
+| 64 | 672 | 33.2 MB | 336.6 MB | 35 s | 24 s |
+| 63 | 610 | 23.6 MB | 161.2 MB | 21 s | 16 s |
+
+LRAT proofs are ASCII and compress about 3.8× with gzip, so the bundles are shipped as separate `.tar.gz`
+archives rather than inside the source tree.

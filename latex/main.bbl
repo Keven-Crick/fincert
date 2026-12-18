@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{biere2024cadical}
 Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, and
@@ -6,6 +6,12 @@ Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, and
 \newblock {CaDiCaL~2.0}.
 \newblock In {\em Computer Aided Verification -- CAV 2024}, Lecture Notes in
   Computer Science, pages 133--152. Springer, 2024.
+
+\bibitem{bondarenko2014borsuk}
+Andriy Bondarenko.
+\newblock On {B}orsuk's conjecture for two-distance sets.
+\newblock {\em Discrete \& Computational Geometry}, 51(3):509--515, 2014.
+\newblock arXiv:1305.2584.
 
 \bibitem{crick2026discrepancy}
 Keven Crick.
@@ -18,6 +24,20 @@ Leonardo de~Moura and Sebastian Ullrich.
 \newblock The {Lean~4} theorem prover and programming language.
 \newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
   Science, pages 625--635. Springer, 2021.
+
+\bibitem{grinsztajn2026borsuk63}
+Max Grinsztajn.
+\newblock A 63-dimensional counterexample to {B}orsuk's conjecture.
+\newblock GitHub repository
+  \url{https://github.com/maaxgrin/borsuk-63-counterexample}, commit
+  \texttt{cdcdbeac2e692b8641218c70ce9f414522e125e5}, 2026.
+\newblock Committed 2026-05-27.
+
+\bibitem{jenrich2014borsuk64}
+Thomas Jenrich and Andries~E. Brouwer.
+\newblock A 64-dimensional counterexample to {B}orsuk's conjecture.
+\newblock {\em The Electronic Journal of Combinatorics}, 21(4):P4.29, 2014.
+\newblock arXiv:1308.0206.
 
 \bibitem{morris2026erdosrogers}
 Robert Morris, Julian Sahasrabudhe, and Jacques Verstra{\"e}te.
@@ -37,5 +57,15 @@ Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen.
 \newblock In {\em Tools and Algorithms for the Construction and Analysis of
   Systems -- TACAS 2021}, Lecture Notes in Computer Science, pages 223--241.
   Springer, 2021.
+
+\bibitem{teorth2026optproblems}
+{teorth/optimizationproblems contributors}.
+\newblock Optimization constants, problem 28a: the smallest dimension in which
+  {B}orsuk's conjecture fails.
+\newblock
+  \url{https://github.com/teorth/optimizationproblems/blob/cbeeeacc5cd42ff0add9d3ce9b89ab1fde87fc1e/constants/28a.md},
+  2026.
+\newblock Commit \texttt{cbeeeacc5cd42ff0add9d3ce9b89ab1fde87fc1e}, accessed
+  2026-12-18.
 
 \end{thebibliography}

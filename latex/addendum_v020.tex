@@ -1,0 +1,47 @@
+% fincert 0.2.0 technical-note addendum; included by main.tex via \input{addendum_v020}.
+\section{Addendum (v0.2.0): The \texttt{indep} Plug-in and Borsuk Counterexample Certificates}
+\label{sec:addendum-v020}
+
+\textbf{Scope: Reproduction Only.} This version adds a claim family for \emph{lower bounds on Borsuk partition numbers of finite point sets} and applies it to the three known finite counterexamples to Borsuk's conjecture derived from the $G_2(4)$ strongly regular graph $\mathrm{srg}(416,100,36,20)$: the $416$-point set in $\mathbb{R}^{65}$ of Bondarenko~\cite{bondarenko2014borsuk}, the $352$-point set in $\mathbb{R}^{64}$ of Jenrich and Brouwer~\cite{jenrich2014borsuk64}, and the $321$-point set in $\mathbb{R}^{63}$ of Grinsztajn~\cite{grinsztajn2026borsuk63}. All three results, and all three constructions, are due to these authors. No new Borsuk bound is claimed; every certified value below reproduces a published or publicly released value.
+
+\textbf{What a Certificate Establishes.} For a point set $X$ given by an exact Gram matrix $G$ (entries in $\mathbb{Q}$, or in $\mathbb{Q}(\sqrt{222})$ for $d=63$), a bundle certifies:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item an exact $LDL^{\mathsf T}$ factorization of $G$ with $D \succeq 0$ and exactly $d$ nonzero pivots, so $X$ embeds isometrically in $\mathbb{R}^d$ (checked by an exact product $L D L^{\mathsf T} = G$);
+  \item the exact diameter $\operatorname{diam}(X)$ and the exact diameter graph $D_X$ (pairs at maximum distance);
+  \item $\alpha(D_X) \le k$: for every anchor vertex $v$, the CNF ``there is an independent $(k+1)$-set of $D_X$ whose minimum (encoding A, Sinz sequential counter) / maximum (encoding B, totalizer) element is $v$'' is \textsc{unsat}, each LRAT proof verified by \texttt{cake\_lpr}~\cite{tan2021cakelpr}; anchors with fewer than $k$ admissible partners are \textsc{trivial} and re-derived by the checker;
+  \item $|X| > k(d+1)$, hence any partition of $X$ into parts of smaller diameter needs at least $\lceil |X|/k \rceil > d+1$ parts.
+\end{enumerate}
+A brute-force evaluator independently confirms $\alpha(D_X) \ge k$ with an explicit witness, so $\alpha(D_X) = k = 5$ in all three cases. Encodings A and B each suffice on their own; both are shipped and checked.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Borsuk counterexample reproductions (v0.2.0). All \textsc{unsat} proofs re-checked by \texttt{cake\_lpr} in an independent re-implementation of the checker pipeline.}
+\label{tab:borsuk}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $d=65$~\cite{bondarenko2014borsuk} & $d=64$~\cite{jenrich2014borsuk64} & $d=63$~\cite{grinsztajn2026borsuk63} \\
+\midrule
+Points $|X|$ & $416$ & $352$ & $321$ \\
+\rowcolor{RowShade}
+Gram field / rank (PSD) & $\mathbb{Q}$ / $65$ & $\mathbb{Q}$ / $64$ & $\mathbb{Q}(\sqrt{222})$ / $63$ \\
+Diameter-graph edges & $65{,}520$ & $46{,}736$ & $39{,}120$ \\
+\rowcolor{RowShade}
+Enc.\ A: \textsc{unsat} + \textsc{trivial} & $400 + 16$ & $337 + 15$ & $304 + 17$ \\
+Enc.\ B: \textsc{unsat} + \textsc{trivial} & $395 + 21$ & $335 + 17$ & $306 + 15$ \\
+\rowcolor{RowShade}
+$\alpha(D_X)$ & $5$ & $5$ & $5$ \\
+Certified bound & $b \ge 84$ & $b \ge 71$ & $b \ge 65$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent In total the three bundles contain $2{,}077$ \textsc{unsat} proofs, all \texttt{cake\_lpr}-verified, and $101$ trivial anchors; producing them took about $0.125$ CPU-hours on one core. The $G_2(4)$ graph is built clean-room inside the plug-in, and its DIMACS serialization is byte-identical to the one published with~\cite{grinsztajn2026borsuk63}. Eight negative controls (corrupted Gram entry, negative or zero pivot, missed diameter edge, planted independent set at engine and checker level, A/B encoding mismatch, tampered LRAT at engine and checker level) are rejected in every run and are part of \texttt{fincert selftest}.
+
+\textbf{Provenance of the $d=63$ Construction.} The $d=63$ set is cited by its public repository at a pinned commit~\cite{grinsztajn2026borsuk63} (committed 2026-05-27), since it has no DOI or arXiv identifier; a related arXiv submission (arXiv:2608.12561v2) was withdrawn on 2026-08-14.
+
+\textbf{Context: Compact Sets.} The curated record table teorth/optimizationproblems, problem~28a~\cite{teorth2026optproblems} (commit \texttt{cbeeeacc}), lists a claimed \emph{compact} (not finite) counterexample in dimension $d=9$ ($9^{*}$, pending maintainer confirmation), so $d=63$ is specifically the finite / two-distance record. The certificates here concern finite sets only. For the $d=9$ entry we performed a desk review only: source hygiene PASS (no \texttt{sorry}, axiom declarations, \texttt{native\_decide}, or unsafe code; Mathlib and in-project imports only) and the final statement is a faithful formalization of the claim (a compact $X \subset \mathbb{R}^9$ of diameter $\sqrt{2}$ with no cover by $10$ subsets of smaller diameter). We did not build it, did not check its mathematics, and did not run Comparator (skipped under a single-core compute cap).
+
+\textbf{Prior Work Search.} No prior independent \texttt{cake\_lpr}-verified \texttt{L3} certificate bundle for the $d = 63$ finite set was found in dated searches of arXiv, Zenodo, and GitHub (December 18, 2026); absence of a hit does not establish global priority.
+
+\textbf{Trusted Base and Replay.} The trusted base is unchanged (Section~\ref{sec:trust}): \texttt{cake\_lpr} for \textsc{unsat} proofs and exact standard-library Python arithmetic (rationals and $\mathbb{Q}(\sqrt{m})$) for the Gram, $LDL^{\mathsf T}$, diameter-graph and encoding checks; the solver is never trusted. Each Borsuk bundle replays at \texttt{L2} with no external tools and at \texttt{L3} with \texttt{python3 -I -B repro/verify\_all.py --cake-lpr /path/to/cake\_lpr}.

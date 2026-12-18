@@ -48,7 +48,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\color{SlateText}\textit{fincert: Certified YES/NO Answers for Finite Combinatorial Claims}}
-\fancyhead[R]{\footnotesize\color{SlateText}v0.1.0 --- December 2026}
+\fancyhead[R]{\footnotesize\color{SlateText}v0.2.0 --- December 2026}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
@@ -71,18 +71,18 @@
   {\Large\bfseries\color{NavyAccent} \texttt{fincert}: Certified YES/NO Answers for Finite Combinatorial Claims}\\[9pt]
   {\large\bfseries Keven Crick}\\[3pt]
   {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
-  {\footnotesize Technical Note Accompanying Software Release \texttt{fincert 0.1.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0}
+  {\footnotesize Technical Note Accompanying Software Release \texttt{fincert 0.2.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0}
 \end{center}
 \vspace{3pt}
 
 \begin{abstract}
 \noindent
-We describe \texttt{fincert}, a small open-source Python tool (standard library only, Apache-2.0) that turns a finite combinatorial claim into a self-contained certificate bundle that anyone can re-check without trusting the SAT solver that produced it. \textsc{sat} answers carry explicit witnesses re-checked by an independent evaluator; \textsc{unsat} answers carry LRAT proofs re-checked by the formally verified checker \texttt{cake\_lpr}; each claim is independently encoded twice (encodings A and B) and accepted only when both agree; and graph symmetry breaking is justified by a machine-checked pure-core \texttt{Lean~4.37.0} theorem rather than enumeration. We validate the pipeline on two problem families---the arithmetic-progression discrepancy numbers $N(k,l)$ of Erd\H{o}s Problem~176 and the Erd\H{o}s--Rogers function $f_{3,4}(n)$---shipping two replayable \texttt{PASS@L3} certificate bundles ($N(6,4) = 42$ and $f_{3,4}(13) = 7$). Every combinatorial value reported here is an independent reproduction of a previously published value; no new combinatorial values are claimed. We also document two calibration findings: a measured pitfall in cube splitting under lex-leader symmetry breaking (row-1 degeneracy vs.\ tail cubes), and a reproducible feasibility negative for the open value $f_{3,4}(20)$ (projected $\ge 46$ CPU-hours and $\ge 260$\,GB LRAT per encoding, with no claim on its value). This is a methodological and software contribution only.
+We describe \texttt{fincert}, a small open-source Python tool (standard library only, Apache-2.0) that turns a finite combinatorial claim into a self-contained certificate bundle that anyone can re-check without trusting the SAT solver that produced it. \textsc{sat} answers carry explicit witnesses re-checked by an independent evaluator; \textsc{unsat} answers carry LRAT proofs re-checked by the formally verified checker \texttt{cake\_lpr}; each claim is independently encoded twice (encodings A and B) and accepted only when both agree; and graph symmetry breaking is justified by a machine-checked pure-core \texttt{Lean~4.37.0} theorem rather than enumeration. We validate the pipeline on two problem families---the arithmetic-progression discrepancy numbers $N(k,l)$ of Erd\H{o}s Problem~176 and the Erd\H{o}s--Rogers function $f_{3,4}(n)$---shipping two replayable \texttt{PASS@L3} certificate bundles ($N(6,4) = 42$ and $f_{3,4}(13) = 7$). Every combinatorial value reported here is an independent reproduction of a previously published value; no new combinatorial values are claimed. We also document two calibration findings: a measured pitfall in cube splitting under lex-leader symmetry breaking (row-1 degeneracy vs.\ tail cubes), and a reproducible feasibility negative for the open value $f_{3,4}(20)$ (projected $\ge 46$ CPU-hours and $\ge 260$\,GB LRAT per encoding, with no claim on its value). Version~0.2.0 adds the \texttt{indep} plug-in and three \texttt{PASS@L3} bundles that reproduce the known finite $G_2(4)$-derived counterexamples to Borsuk's conjecture in dimensions $65$, $64$ and $63$ (Section~\ref{sec:addendum-v020}); no new Borsuk bound is claimed. This is a methodological and software contribution only.
 \end{abstract}
 
 \begin{scopebox}{Scope Disclosure: Methodological Artifact and Reproduction-Only Validation}
 \small
-\textbf{No New Combinatorial Values Claimed:} All certified values in Section~\ref{sec:validation}---$N(6,4)=42$, $f_{3,4}(n)$ for $n \le 10$, $f_{3,4}(13)=7$, $f_{3,4}(15)\ge 8$, and $f_{3,4}(17)\le 8$---are independent reproductions of previously published results~\cite{crick2026discrepancy,oeisA403071}. For the open threshold $f_{3,4}(20) \in \{9,10\}$, Section~\ref{sec:negative} reports a reproducible computational-feasibility lower bound only and makes no claim about the value of $f_{3,4}(20)$.
+\textbf{No New Combinatorial Values Claimed:} All certified values in Section~\ref{sec:validation}---$N(6,4)=42$, $f_{3,4}(n)$ for $n \le 10$, $f_{3,4}(13)=7$, $f_{3,4}(15)\ge 8$, and $f_{3,4}(17)\le 8$---are independent reproductions of previously published results~\cite{crick2026discrepancy,oeisA403071}. For the open threshold $f_{3,4}(20) \in \{9,10\}$, Section~\ref{sec:negative} reports a reproducible computational-feasibility lower bound only and makes no claim about the value of $f_{3,4}(20)$. The Borsuk certificates of Section~\ref{sec:addendum-v020} reproduce published or publicly released constructions~\cite{bondarenko2014borsuk,jenrich2014borsuk64,grinsztajn2026borsuk63}; no new Borsuk bound is claimed.
 \end{scopebox}
 
 \section{Method}
@@ -207,28 +207,31 @@ $(19, 8)$, $\delta = 7$ & $8$ of $10$ sampled cubes exceeded $120\,\mathrm{s}$. 
 \noindent
 Solve cost grows by at least $3.7\times$ per added vertex, yielding a conservative projection for $(20, 9)$ of at least \textbf{$46$ CPU-hours} and at least \textbf{$260$\,GB of LRAT proof per encoding}. Because this exceeded the available budget, the full $(20, 9)$ run was not attempted. We report this purely as a reproducible feasibility negative and make no claim about the value of $f_{3,4}(20)$.
 
+\input{addendum_v020}
+
 \section{Availability and Fail-Closed Replay}
 \label{sec:avail}
 
-\texttt{fincert 0.1.0} is released under Apache-2.0 (Python $\ge 3.11$, standard library only). The extracted release tree accompanies the archived release tarballs listed in Table~\ref{tab:hashes}. Running \texttt{python3 -IB repro/verify\_all.py} with no arguments runs the $16$-control self-test, verifies both shipped bundles at \texttt{L2}, and audits both Lean modules; passing \texttt{-{}-cake-lpr <path>} performs full \texttt{L3} LRAT replay. External tools are pinned by hash and not redistributed: \texttt{CaDiCaL} (MIT), \texttt{cake\_lpr} (BSD-3-Clause; CakeML), and \texttt{Lean~4.37.0} (Apache-2.0).
+\texttt{fincert 0.2.0} is released under Apache-2.0 (Python $\ge 3.11$, standard library only); version~0.1.0 is archived as doi:10.5281/zenodo.25390355. The three Borsuk bundles are shipped as separate archives (Table~\ref{tab:hashes}) and are extracted into \nolinkurl{repro/bundles/}. Running \texttt{python3 -IB repro/verify\_all.py} with no arguments runs the $24$-control self-test, verifies every bundle present at \texttt{L2}, and audits both Lean modules; passing \texttt{-{}-cake-lpr <path>} performs full \texttt{L3} LRAT replay, and \texttt{-{}-require-borsuk} makes a missing Borsuk bundle a failure. The digests of the source archive, of its root manifest and of this PDF are listed in the \texttt{SHA256SUMS} file distributed beside them. External tools are pinned by hash and not redistributed: \texttt{CaDiCaL} (MIT), \texttt{cake\_lpr} (BSD-3-Clause; CakeML), and \texttt{Lean~4.37.0} (Apache-2.0).
 
 \begin{table}[htbp]
 \centering
-\caption{Archived release tarball digests (\texttt{SHA-256}) for \texttt{fincert 0.1.0}.}
+\caption{Digests (\texttt{SHA-256}) of the separately shipped Borsuk bundle archives and of the manifests of the two bundles shipped inside the \texttt{fincert 0.2.0} tree.}
 \label{tab:hashes}
 \scriptsize
 \setlength{\tabcolsep}{6pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}ll@{}}
 \toprule
-\textbf{Archive File} & \textbf{SHA-256} \\
+\textbf{File} & \textbf{SHA-256} \\
 \midrule
-\texttt{fincert-v0.1.0.tar.xz} (Zenodo release archive) & \texttt{85554e2f205461b3b76c98889333fd1a07c06268d5b80b0c78b4954aabf49f3f} \\
+\texttt{fincert-0.2.0-bundle-borsuk\_d65.tar.gz} & \texttt{5a0d6b2fcb4999b0fc2beae5f8d01f55cad003ea0288eb426a9291094f9d4b6f} \\
 \rowcolor{RowShade}
-\texttt{fincert-v0.1.0-Keven-Crick.pdf} & \texttt{96f6b45dcda164a8a6062d73b94864f0ac2ad6de6192d428f743f70bb01dad74} \\
-\texttt{SHA256SUMS} (v0.1.0 root manifest, 127 files) & \texttt{e56619d361c2720e8cc5fec912d3ee6a3334cac6b7f7e515ac2661e7c5a13f20} \\
+\texttt{fincert-0.2.0-bundle-borsuk\_d64.tar.gz} & \texttt{3cb88362168df4a2803a60e8b397466dcabeaaa92aac375681dda8b7cb7536b2} \\
+\texttt{fincert-0.2.0-bundle-borsuk\_d63.tar.gz} & \texttt{50cd392b751d5a0fde19e79cf2ab5ecf965f9970f69e7f9a4c58534962fe1534} \\
 \rowcolor{RowShade}
-\texttt{repro/SHA256SUMS} (102 files) & \texttt{9ed74cd400da20e2bd15c75363cac0c8ffe1e908dc9eb6df4323e2bd3c5accb8} \\
+\nolinkurl{repro/bundles/bundle-n6_4/SHA256SUMS} & \texttt{57b3926c5b8dcb9eebd7e6af627af9d5597ecccee012b9ca63a051d442903754} \\
+\nolinkurl{repro/bundles/bundle-f34_13/SHA256SUMS} & \texttt{263c48201e11efdea16cfb60ec4947ad8def17dfd9e588985fdb78e2bdf266c2} \\
 \bottomrule
 \end{tabular}
 \end{table}

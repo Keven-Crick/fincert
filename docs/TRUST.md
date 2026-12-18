@@ -13,7 +13,14 @@
      small sizes and with all primary variables fixed;
    - boundary controls: a SAT witness one size below each UNSAT claim, and reproduction of
      independently published values.
-4. **The verifier.** It is about 400 lines of Python, shares no code with the encoders, and
+4. **`indep` bundles (0.2.0).** Beyond `cake_lpr`, the claim rests on exact standard-library arithmetic
+   (`fractions.Fraction`, and pairs a + b√m for Q(√m)) in `fincert/indep_check.py`: the LDLᵀ product
+   check, the diameter-graph recomputation and the CNF re-encoding. Encoding fidelity is mitigated as
+   above: two encoders (A, B), each sufficient alone, a byte-identical re-encoding in the verifier, a
+   brute-force cross-check on random small graphs, and eight negative controls. Provenance (that the Gram
+   matrix is the published construction) is checked against the G₂(4) graph, whose clean-room build must
+   match the DIMACS file published with the d = 63 construction.
+5. **The verifier.** It is about 400 lines of Python, shares no code with the encoders, and
    `fincert selftest` exercises its negative controls.
 
 ## The Lean bridge
