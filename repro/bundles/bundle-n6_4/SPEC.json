@@ -1,0 +1,11 @@
+{
+ "schema": "fincert.spec.v1",
+ "title": "N(6,4) = 42: least N such that every +-1 colouring of {1..N} has a 6-term AP with |sum| >= 4",
+ "plugin": "ap176",
+ "params": {"k": 6, "l": 4},
+ "encodings": ["A", "B"],
+ "claims": [
+  {"id": "lower", "kind": "SAT", "n": 41},
+  {"id": "upper", "kind": "UNSAT", "n": 42, "cubes": {"m": 4, "encodings": ["A"]}}
+ ]
+}

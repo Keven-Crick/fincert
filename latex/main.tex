@@ -1,0 +1,241 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in,top=0.85in,bottom=0.88in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={fincert: Certified YES/NO Answers for Finite Combinatorial Claims},
+  pdfauthor={Keven Crick},
+  pdfsubject={Formal Verification, SAT Proof Checking, LRAT, Lean 4, Symmetry Breaking, Erdos-Rogers Function}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10.5pt plus 3pt minus 2pt}{4pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{7.5pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=4.5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{fincert: Certified YES/NO Answers for Finite Combinatorial Claims}}
+\fancyhead[R]{\footnotesize\color{SlateText}v0.1.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries\color{NavyAccent} \texttt{fincert}: Certified YES/NO Answers for Finite Combinatorial Claims}\\[9pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Technical Note Accompanying Software Release \texttt{fincert 0.1.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0}
+\end{center}
+\vspace{3pt}
+
+\begin{abstract}
+\noindent
+We describe \texttt{fincert}, a small open-source Python tool (standard library only, Apache-2.0) that turns a finite combinatorial claim into a self-contained certificate bundle that anyone can re-check without trusting the SAT solver that produced it. \textsc{sat} answers carry explicit witnesses re-checked by an independent evaluator; \textsc{unsat} answers carry LRAT proofs re-checked by the formally verified checker \texttt{cake\_lpr}; each claim is independently encoded twice (encodings A and B) and accepted only when both agree; and graph symmetry breaking is justified by a machine-checked pure-core \texttt{Lean~4.37.0} theorem rather than enumeration. We validate the pipeline on two problem families---the arithmetic-progression discrepancy numbers $N(k,l)$ of Erd\H{o}s Problem~176 and the Erd\H{o}s--Rogers function $f_{3,4}(n)$---shipping two replayable \texttt{PASS@L3} certificate bundles ($N(6,4) = 42$ and $f_{3,4}(13) = 7$). Every combinatorial value reported here is an independent reproduction of a previously published value; no new combinatorial values are claimed. We also document two calibration findings: a measured pitfall in cube splitting under lex-leader symmetry breaking (row-1 degeneracy vs.\ tail cubes), and a reproducible feasibility negative for the open value $f_{3,4}(20)$ (projected $\ge 46$ CPU-hours and $\ge 260$\,GB LRAT per encoding, with no claim on its value). This is a methodological and software contribution only.
+\end{abstract}
+
+\begin{scopebox}{Scope Disclosure: Methodological Artifact and Reproduction-Only Validation}
+\small
+\textbf{No New Combinatorial Values Claimed:} All certified values in Section~\ref{sec:validation}---$N(6,4)=42$, $f_{3,4}(n)$ for $n \le 10$, $f_{3,4}(13)=7$, $f_{3,4}(15)\ge 8$, and $f_{3,4}(17)\le 8$---are independent reproductions of previously published results~\cite{crick2026discrepancy,oeisA403071}. For the open threshold $f_{3,4}(20) \in \{9,10\}$, Section~\ref{sec:negative} reports a reproducible computational-feasibility lower bound only and makes no claim about the value of $f_{3,4}(20)$.
+\end{scopebox}
+
+\section{Method}
+\label{sec:method}
+
+\textbf{Specification and Dual Encodings.} A claim is a JSON specification naming a plugin family, its parameters, and a list of \textsc{sat} and \textsc{unsat} claims. Each plugin supplies two independently written CNF encoders (A and B) over the same primary variables plus an independent brute-force evaluator for the predicate. Two families ship built-in:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt,topsep=2.5pt]
+  \item \texttt{ap176}: $\pm 1$ colourings of $\{1,\dots,n\}$ with no $k$-term arithmetic progression whose sum has absolute value at least $l$ (Erd\H{o}s Problem~176).
+  \item \texttt{erdos\_rogers}: $K_4$-free graphs on $n$ vertices in which every $(k+1)$-set spans a triangle (Erd\H{o}s--Rogers function $f_{3,4}(n)$~\cite{morris2026erdosrogers}).
+\end{itemize}
+
+\noindent
+\textbf{Solving, Checking, and Splits.} Each case is solved by \texttt{CaDiCaL}~\cite{biere2024cadical} with LRAT proof output; the solver is never trusted. A \textsc{sat} result is accepted only if its witness passes the independent evaluator; an \textsc{unsat} result is accepted only if \texttt{cake\_lpr}~\cite{tan2021cakelpr} verifies its LRAT proof. Large claims split in two ways: (i)~\emph{cube splits}, assigning all $2^m$ unit assignments to $m$ variables with exact coverage and unsplit-clause-body checks; and (ii)~\emph{canonical $\delta$-cases} for \texttt{erdos\_rogers}, fixing vertex~$0$ to have minimum degree $\delta$, its neighbours to occupy the suffix $[n-\delta, n)$, and the adjacency code to be lexicographically no larger than its image under any transposition of $[1, n)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Independent verdict ladder assigned by \texttt{fincert verify} (zero code shared with encoders or runner).}
+\label{tab:ladder}
+\scriptsize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Level} & \textbf{Verified Property} \\
+\midrule
+\texttt{L0} & Every file matches \texttt{SHA256SUMS}; no file is missing or unlisted. \\
+\rowcolor{RowShade}
+\texttt{L1} & Every \textsc{sat} case carries a witness accepted by the verifier's own evaluator. \\
+\texttt{L2} & Case list matches the plan derived from \texttt{SPEC.json}; cubes cover all assignments; both encodings agree. \\
+\rowcolor{RowShade}
+\texttt{L3} & Every \textsc{unsat} case has its LRAT proof re-checked by \texttt{cake\_lpr} at verification time. \\
+\texttt{L4} & The symmetry-breaking case split is proved sound in pure-core \texttt{Lean~4.37.0}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+\textbf{Machine-Checked Symmetry Breaking (\texttt{L4}).} \nolinkurl{lean/FincertDescent.lean} (\texttt{c2d231af\ldots}) establishes \texttt{canonical\_form}: for any relabelling-invariant property of simple graphs, every graph with the property has an isomorphic copy in canonical form, proved by natural-number descent without enumerating isomorphism classes. \nolinkurl{lean/FincertF34.lean} (\texttt{023d9294\ldots}) instantiates this as \texttt{f34\_bridge}: refuting every canonical $(\delta,\text{cube})$ case rules out any qualifying $n$-vertex graph. Both files use pure-core \texttt{Lean~4.37.0}~\cite{moura2021lean4} (\texttt{Init} only, zero \texttt{sorry}, zero \texttt{native\_decide}) and check with identical standard axiom sets ($0$ errors, $0$ warnings) on both \texttt{x86\_64} and \texttt{aarch64}.
+
+\noindent
+\textbf{Negative Controls.} \texttt{fincert selftest} executes $16$ tampered-bundle negative controls (missing/duplicate case, duplicate-hidden hole, checker failure or missing verdict, hash mismatch, unlisted/modified file, invalid witness, encoding disagreement, altered cube units or body, parameter mismatch, forbidden Lean tokens), each required to fail, plus $1$ positive control.
+
+\section{Trusted Base and Anti-Vacuity Audit}
+\label{sec:trust}
+
+The residual trusted base consists of four components (documented in \texttt{docs/TRUST.md}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2.5pt]
+  \item \textbf{\texttt{cake\_lpr}}~\cite{tan2021cakelpr}: formally verified in HOL4/CakeML (trusting its correctness proof, HOL4 kernel, CakeML compiler theorem, and OS).
+  \item \textbf{Lean~4.37.0 kernel}~\cite{moura2021lean4}: for \texttt{FincertDescent.lean} and \texttt{FincertF34.lean}.
+  \item \textbf{Encoding fidelity} (unformalized): mitigated by dual independently written encoders required to agree, exhaustive cross-checks against brute-force evaluators at small sizes ($0$ disagreements across $\approx 36{,}500$ checks), and boundary controls (witness one size below each \textsc{unsat} claim plus reproduction of published thresholds).
+  \item \textbf{Standalone verifier}: $\approx 400$ lines of stdlib Python sharing no code with encoders or runner, exercised by \texttt{selftest}.
+\end{enumerate}
+
+\noindent
+\textbf{Lean Specification-Mutation Audit.} Across the two release Lean files, $397$ specification mutants were tested and every direct vacuity probe stayed clear ($0$ triggered). Every surviving mutant falls into three pre-registered harmless classes: a theorem-isolated vacuous hypothesis in \texttt{exists\_min}, a provably equivalent predicate rewrite in \texttt{Row0Suffix}, and a hypothesis strengthening in \texttt{href} ($0$ untriaged falsifying survivors). An earlier audit gap---where the threshold constant could shift without breaking any proof---was closed by adding explicit anchor theorems on the triangle $K_3$ (\texttt{k3\_fixture}, killing all $6/6$ threshold mutants).
+
+\section{Validation (Independent Reproductions of Known Values)}
+\label{sec:validation}
+
+Table~\ref{tab:val} summarizes validation across both built-in families. Every entry reproduces a previously published value~\cite{crick2026discrepancy,oeisA403071}. Two self-contained bundles ($N(6,4)=42$ and $f_{3,4}(13)=7$) ship inside the release and reach \texttt{PASS@L3} when verified directly from the extracted public release files.
+
+\begin{table}[htbp]
+\centering
+\caption{Validation runs across \texttt{ap176} and \texttt{erdos\_rogers} (all independent reproductions of published values).}
+\label{tab:val}
+\scriptsize
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+\textbf{Claim} & \textbf{Certified Evidence} & \textbf{Level} \\
+\midrule
+$N(6,4) = 42$ & Witness at $n=41$; \textsc{unsat} at $n=42$ under both encodings, plus a $16$-cube split (shipped bundle). & \texttt{L3} \\
+\rowcolor{RowShade}
+$f_{3,4}(n)$, $n \le 10$ & Full ladder agreeing with OEIS~A403071~\cite{oeisA403071}, both encodings, with and without symmetry breaking. & \texttt{L3} \\
+$f_{3,4}(13) = 7$ & Witness at $k=7$; \textsc{unsat} at $k=6$ in all $13$ canonical $\delta$-cases, both encodings (shipped bundle). & \texttt{L3 + L4} \\
+\rowcolor{RowShade}
+$f_{3,4}(15) \ge 8$ & All $15$ canonical $\delta$-cases \textsc{unsat} under both encodings (dual-encoding reproduction). & \texttt{L3 + L4} \\
+$f_{3,4}(17) \le 8$ & Verified witness graph. & \texttt{L1} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Calibration Finding: Cube Splits Under Lex-Leader Symmetry Breaking}
+\label{sec:cubes}
+
+The canonical form orders adjacency bits row-major and requires the code to be lexicographically minimal under all transpositions of $[1, n)$, forcing early row-1 bits toward $0$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt,topsep=2.5pt]
+  \item \textbf{Row-1 cubes are degenerate:} branching on early row-1 edge bits concentrates virtually all work into the single all-zeros cube while every other cube is refuted almost immediately.
+  \item \textbf{Tail cubes distribute work:} branching on pairs among the last vertices (inside the neighbourhood of vertex~$0$) spreads search evenly---for example, at $(n, k) = (19, 8)$ with $\delta = 5$, $9$ of $11$ sampled tail cubes required $55\text{--}116\,\mathrm{s}$ each.
+\end{itemize}
+\noindent
+Practically, cube variables should be selected from regions that symmetry-breaking constraints do not already force.
+
+\section{Feasibility Negative: \texorpdfstring{$f_{3,4}(20)$}{f34(20)}}
+\label{sec:negative}
+
+At the time of writing, $f_{3,4}(20) \in \{9, 10\}$ (OEIS~A403071~\cite{oeisA403071}) was open. We measured lower bounds on certifying the \textsc{no} direction---that no $K_4$-free $20$-vertex graph has every $10$-set spanning a triangle---counting timeouts strictly at their time caps (Table~\ref{tab:neg}):
+
+\begin{table}[htbp]
+\centering
+\caption{Lower-bound scaling measurements toward $f_{3,4}(20)$ (timeouts counted at caps; no claim on $f_{3,4}(20)$).}
+\label{tab:neg}
+\scriptsize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Instance $(n, k)$} & \textbf{Measured Lower Bound} \\
+\midrule
+$(13, 6)$ & $0.7\,\mathrm{s}$ total across all canonical cases. \\
+\rowcolor{RowShade}
+$(15, 7)$ & $57\,\mathrm{s}$ total across all canonical cases. \\
+$(18, 8)$ & No canonical witness found within $400\,\mathrm{s}$ at $\delta = 8$ or $\delta = 7$. \\
+\rowcolor{RowShade}
+$(19, 8)$, $\delta = 5$ & $> 900\,\mathrm{s}$ unsplit; split into tail cubes, $\ge 76\,\mathrm{s}$ and $\approx 280\,\mathrm{MB}$ LRAT per cube on average. \\
+$(19, 8)$, $\delta = 7$ & $8$ of $10$ sampled cubes exceeded $120\,\mathrm{s}$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+Solve cost grows by at least $3.7\times$ per added vertex, yielding a conservative projection for $(20, 9)$ of at least \textbf{$46$ CPU-hours} and at least \textbf{$260$\,GB of LRAT proof per encoding}. Because this exceeded the available budget, the full $(20, 9)$ run was not attempted. We report this purely as a reproducible feasibility negative and make no claim about the value of $f_{3,4}(20)$.
+
+\section{Availability and Fail-Closed Replay}
+\label{sec:avail}
+
+\texttt{fincert 0.1.0} is released under Apache-2.0 (Python $\ge 3.11$, standard library only). The extracted release tree accompanies the archived release tarballs listed in Table~\ref{tab:hashes}. Running \texttt{python3 -IB repro/verify\_all.py} with no arguments runs the $16$-control self-test, verifies both shipped bundles at \texttt{L2}, and audits both Lean modules; passing \texttt{-{}-cake-lpr <path>} performs full \texttt{L3} LRAT replay. External tools are pinned by hash and not redistributed: \texttt{CaDiCaL} (MIT), \texttt{cake\_lpr} (BSD-3-Clause; CakeML), and \texttt{Lean~4.37.0} (Apache-2.0).
+
+\begin{table}[htbp]
+\centering
+\caption{Archived release tarball digests (\texttt{SHA-256}) for \texttt{fincert 0.1.0}.}
+\label{tab:hashes}
+\scriptsize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Archive File} & \textbf{SHA-256} \\
+\midrule
+\texttt{fincert-0.1.0-src.tar.gz} & \texttt{32e4dcb7fbc780b5182f7141e61b813b4acebad0c48b061d4f585c097c55739b} \\
+\rowcolor{RowShade}
+\texttt{fincert-0.1.0-bundle-n6\_4.tar.gz} & \texttt{f65cb14314d5a3c64630931b9eec5ae4f6e9b99e22b10acb227266b3fb2b3637} \\
+\texttt{fincert-0.1.0-bundle-f34\_13.tar.gz} & \texttt{ed3c6b9f64b9f143b34c4a02ea12c007a6d0813fb3c9cfa338e5bdeaa70c761b} \\
+\rowcolor{RowShade}
+\texttt{SHA256SUMS} & \texttt{34d492005a0738918d2dc75d8eaccdde7868ed21a355117fbc0cb9e50aad74d2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

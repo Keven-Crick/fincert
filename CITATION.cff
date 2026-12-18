@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or technical note, please cite it as below."
+type: software
+title: "fincert: Certified YES/NO Answers for Finite Combinatorial Claims"
+version: "0.1.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "formal verification"
+  - "SAT proof checking"
+  - "LRAT"
+  - "Lean 4"
+  - "symmetry breaking"
+  - "Erdős-Rogers function"

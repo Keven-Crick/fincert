@@ -1,0 +1,25 @@
+{
+  "title": "fincert: Certified YES/NO Answers for Finite Combinatorial Claims",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 0.1.0. Technical note and Apache-2.0 software release for fincert, a zero-dependency Python tool that packages finite combinatorial SAT/UNSAT claims into independently verifiable certificate bundles without trusting the SAT solver. SAT witnesses are checked by an independent brute-force evaluator; UNSAT proofs carry LRAT proofs re-checked by the formally verified cake_lpr checker; each claim is independently dual-encoded (encodings A and B); and graph symmetry breaking is proved sound in pure-core Lean 4.37.0 (FincertDescent.lean and FincertF34.lean, Init only, zero sorry, zero native_decide, dual-ISA identical x86_64 and aarch64 standard axioms, 397 specification mutants with 0 untriaged survivors and K3 threshold-anchor fixture). Every certified combinatorial value reported is an independent reproduction of a previously published value (N(6,4) = 42, f_{3,4}(n) for n <= 10, f_{3,4}(13) = 7, f_{3,4}(15) >= 8 dual-encoding, f_{3,4}(17) <= 8); no new combinatorial values are claimed. Also documents a calibration finding on cube splits under lex-leader symmetry breaking (row-1 degeneracy vs. tail cubes) and a reproducible feasibility negative for f_{3,4}(20) (projected >= 46 CPU-hours and >= 260 GB LRAT per encoding; no claim on the value of f_{3,4}(20)). Ships two replayable PASS@L3 certificate bundles (N(6,4) = 42 and f_{3,4}(13) = 7) and 16 negative-control self-tests.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "formal verification",
+    "SAT proof checking",
+    "LRAT",
+    "cake_lpr",
+    "Lean 4",
+    "symmetry breaking",
+    "Erdős-Rogers function",
+    "finite combinatorics"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

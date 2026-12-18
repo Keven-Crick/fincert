@@ -1,0 +1,41 @@
+\begin{thebibliography}{1}
+
+\bibitem{biere2024cadical}
+Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, and
+  Florian Pollitt.
+\newblock {CaDiCaL~2.0}.
+\newblock In {\em Computer Aided Verification -- CAV 2024}, Lecture Notes in
+  Computer Science, pages 133--152. Springer, 2024.
+
+\bibitem{crick2026discrepancy}
+Keven Crick.
+\newblock Certified finite discrepancy thresholds and lower-bound witnesses for
+  arithmetic progressions.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.25375106}, December 2026.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635. Springer, 2021.
+
+\bibitem{morris2026erdosrogers}
+Robert Morris, Julian Sahasrabudhe, and Jacques Verstra{\"e}te.
+\newblock On the {Erd{\H{o}}s--Rogers} function.
+\newblock arXiv:2607.16118, \url{https://arxiv.org/abs/2607.16118}, July 2026.
+
+\bibitem{oeisA403071}
+{OEIS Foundation Inc.}
+\newblock Sequence {A403071}: The {Erd{\H{o}}s--Rogers} function $f_{3,4}(n)$.
+\newblock The On-Line Encyclopedia of Integer Sequences,
+  \url{https://oeis.org/A403071}, 2026.
+
+\bibitem{tan2021cakelpr}
+Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen.
+\newblock \texttt{cake\_lpr}: Verified propagation redundancy checking in
+  {CakeML}.
+\newblock In {\em Tools and Algorithms for the Construction and Analysis of
+  Systems -- TACAS 2021}, Lecture Notes in Computer Science, pages 223--241.
+  Springer, 2021.
+
+\end{thebibliography}

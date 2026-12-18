@@ -1,0 +1,14 @@
+{
+ "fincert_version": "0.1.0",
+ "schema": "fincert.manifest.v1",
+ "spec_sha256": "f0403c9daa45322c28892ab855b35ea4f355ea97c42c8ba61822fc3270312291",
+ "tools": {
+  "cadical": {
+   "sha256": "daffd6e0a4741e552010c9cdf68f9293b99c65716c133db5352c981bcf1b83cd",
+   "version": "3.1.1"
+  },
+  "cake_lpr": {
+   "sha256": "aead83bc53323bac7f439467cdad0158cbedcff7781a8fc18ab37a7555ac8155"
+  }
+ }
+}

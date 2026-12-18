@@ -1,0 +1,129 @@
+{
+ "exit_code": 0,
+ "forbidden_tokens_in_code": [],
+ "nonstandard_axioms": [],
+ "note": "Kernel checks of lean/*.lean with the official Lean 4.37.0 binaries on x86_64 and aarch64; identical axiom sets on both.",
+ "runs": [
+  {
+   "arch": "x86_64",
+   "flags": "-j 1, maxHeartbeats=400000",
+   "lean_bin_sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+   "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "modules": [
+    {
+     "audited_theorems": 6,
+     "axioms": {
+      "FincertDescent.bridge": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.canonical_form": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.deg_relabel": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.descend": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.row0_suffix": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.wsum_swap": "propext, Classical.choice, Quot.sound"
+     },
+     "errors": 0,
+     "file": "lean/FincertDescent.lean",
+     "no_axioms": [],
+     "sha256": "c2d231af1a4fd0454afa167c38186fd421ff130f5129686a0a98d656dd5aabd8",
+     "verdict": "PASS",
+     "warnings": 0
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "arch": "x86_64",
+   "flags": "-j 1, maxHeartbeats=400000",
+   "lean_bin_sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+   "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "modules": [
+    {
+     "audited_theorems": 13,
+     "axioms": {
+      "FincertDescent.anchor_k3_no": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.anchor_k3_yes": "propext",
+      "FincertDescent.bridge": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.canonical_form": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.cubeVal_lt": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.deg_relabel": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.descend": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.f34_bridge": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.row0_exact": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.row0_suffix": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.spec_relabel": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.wsum_swap": "propext, Classical.choice, Quot.sound"
+     },
+     "errors": 0,
+     "file": "lean/FincertF34.lean",
+     "no_axioms": [
+      "FincertDescent.k3_fixture"
+     ],
+     "sha256": "023d92945ccda2a131714d66ce2415c7ce2d0968fec539c47aa4c82dc8b5f4f2",
+     "verdict": "PASS",
+     "warnings": 0
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "arch": "aarch64",
+   "flags": "-j 1, maxHeartbeats=400000",
+   "lean_bin_sha256": "0575085986a3f5e80231fe297f710449847b31248919325df4af334b8cd33735",
+   "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "modules": [
+    {
+     "audited_theorems": 6,
+     "axioms": {
+      "FincertDescent.bridge": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.canonical_form": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.deg_relabel": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.descend": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.row0_suffix": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.wsum_swap": "propext, Classical.choice, Quot.sound"
+     },
+     "errors": 0,
+     "file": "lean/FincertDescent.lean",
+     "no_axioms": [],
+     "sha256": "c2d231af1a4fd0454afa167c38186fd421ff130f5129686a0a98d656dd5aabd8",
+     "verdict": "PASS",
+     "warnings": 0
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "arch": "aarch64",
+   "flags": "-j 1, maxHeartbeats=400000",
+   "lean_bin_sha256": "0575085986a3f5e80231fe297f710449847b31248919325df4af334b8cd33735",
+   "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "modules": [
+    {
+     "audited_theorems": 13,
+     "axioms": {
+      "FincertDescent.anchor_k3_no": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.anchor_k3_yes": "propext",
+      "FincertDescent.bridge": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.canonical_form": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.cubeVal_lt": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.deg_relabel": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.descend": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.f34_bridge": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.row0_exact": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.row0_suffix": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.spec_relabel": "propext, Classical.choice, Quot.sound",
+      "FincertDescent.wsum_swap": "propext, Classical.choice, Quot.sound"
+     },
+     "errors": 0,
+     "file": "lean/FincertF34.lean",
+     "no_axioms": [
+      "FincertDescent.k3_fixture"
+     ],
+     "sha256": "023d92945ccda2a131714d66ce2415c7ce2d0968fec539c47aa4c82dc8b5f4f2",
+     "verdict": "PASS",
+     "warnings": 0
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "verdict": "PASS"
+}

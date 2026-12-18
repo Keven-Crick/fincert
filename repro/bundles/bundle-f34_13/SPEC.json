@@ -1,0 +1,11 @@
+{
+ "schema": "fincert.spec.v1",
+ "title": "f_{3,4}(13) = 7: every K4-free graph on 13 vertices has a triangle-free induced subgraph on 7 vertices, and some has none on 8",
+ "plugin": "erdos_rogers",
+ "params": {},
+ "encodings": ["A", "B"],
+ "claims": [
+  {"id": "upper", "kind": "SAT", "n": 13, "k": 7, "split": "delta", "tkind": "all"},
+  {"id": "lower", "kind": "UNSAT", "n": 13, "k": 6, "split": "delta", "tkind": "all"}
+ ]
+}
