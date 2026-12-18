@@ -137,7 +137,7 @@ The residual trusted base consists of four components (documented in \texttt{doc
 \end{enumerate}
 
 \noindent
-\textbf{Lean Specification-Mutation Audit.} Across the two release Lean files, $397$ specification mutants were tested and every direct vacuity probe stayed clear ($0$ triggered). Every surviving mutant falls into three pre-registered harmless classes: a theorem-isolated vacuous hypothesis in \texttt{exists\_min}, a provably equivalent predicate rewrite in \texttt{Row0Suffix}, and a hypothesis strengthening in \texttt{href} ($0$ untriaged falsifying survivors). An earlier audit gap---where the threshold constant could shift without breaking any proof---was closed by adding explicit anchor theorems on the triangle $K_3$ (\texttt{k3\_fixture}, killing all $6/6$ threshold mutants).
+\textbf{Lean Specification-Mutation Audit.} Across the two release Lean files, $397$ specification mutants were tested and every direct vacuity probe stayed clear ($0$ triggered). Every surviving mutant falls into three pre-registered harmless classes: a theorem-isolated vacuous hypothesis in \texttt{exists\_min}, a provably equivalent predicate rewrite in \texttt{Row0Suffix}, and a hypothesis strengthening in \texttt{href} ($0$ untriaged falsifying survivors). An earlier audit gap---where the \texttt{AlphaTriLe} threshold constant could shift without breaking any proof---was closed by adding explicit threshold anchor theorems (killing the \texttt{AlphaTriLe} threshold mutants), alongside explicit triangle $K_3$ fixtures (\texttt{k3\_fixture}, killing all $6/6$ $K_3$ test-graph mutants).
 
 \section{Validation (Independent Reproductions of Known Values)}
 \label{sec:validation}
@@ -223,12 +223,12 @@ Solve cost grows by at least $3.7\times$ per added vertex, yielding a conservati
 \toprule
 \textbf{Archive File} & \textbf{SHA-256} \\
 \midrule
-\texttt{fincert-0.1.0-src.tar.gz} & \texttt{32e4dcb7fbc780b5182f7141e61b813b4acebad0c48b061d4f585c097c55739b} \\
+\texttt{fincert-v0.1.0.tar.xz} (Zenodo release archive) & \texttt{85554e2f205461b3b76c98889333fd1a07c06268d5b80b0c78b4954aabf49f3f} \\
 \rowcolor{RowShade}
-\texttt{fincert-0.1.0-bundle-n6\_4.tar.gz} & \texttt{f65cb14314d5a3c64630931b9eec5ae4f6e9b99e22b10acb227266b3fb2b3637} \\
-\texttt{fincert-0.1.0-bundle-f34\_13.tar.gz} & \texttt{ed3c6b9f64b9f143b34c4a02ea12c007a6d0813fb3c9cfa338e5bdeaa70c761b} \\
+\texttt{fincert-v0.1.0-Keven-Crick.pdf} & \texttt{96f6b45dcda164a8a6062d73b94864f0ac2ad6de6192d428f743f70bb01dad74} \\
+\texttt{SHA256SUMS} (v0.1.0 root manifest, 127 files) & \texttt{e56619d361c2720e8cc5fec912d3ee6a3334cac6b7f7e515ac2661e7c5a13f20} \\
 \rowcolor{RowShade}
-\texttt{SHA256SUMS} & \texttt{34d492005a0738918d2dc75d8eaccdde7868ed21a355117fbc0cb9e50aad74d2} \\
+\texttt{repro/SHA256SUMS} (102 files) & \texttt{9ed74cd400da20e2bd15c75363cac0c8ffe1e908dc9eb6df4323e2bd3c5accb8} \\
 \bottomrule
 \end{tabular}
 \end{table}
