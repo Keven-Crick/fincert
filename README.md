@@ -34,9 +34,9 @@ python3 -I -B run_fincert.py run specs/n6_4.json --out BUNDLE_DIR --cadical /pat
 python3 -I -B run_fincert.py indep-build --case 63 --out BUNDLE_DIR --cadical /path/to/cadical --cake-lpr /path/to/cake_lpr
 ```
 
-## Included examples (independent reproductions of known values; no new results are claimed)
+## Included examples (reproductions of released values and one re-certification; no new results are claimed)
 
-- `specs/n6_4.json`: N(6,4) = 42 for Erdős Problem 176 (published value: doi:10.5281/zenodo.25375106).
+- `specs/n6_4.json`: N(6,4) = 42 for Erdős Problem 176. This is a re-certification of the author's own same-day record (doi:10.5281/zenodo.25375106), not an independent reproduction of externally published work.
   Witness at n = 41; UNSAT at n = 42 under two encodings, plus a 16-cube split.
 - `specs/f34_13.json`: f₃,₄(13) = 7 for the Erdős–Rogers function (a known value, OEIS A403071).
   Witness at k = 7; UNSAT at k = 6 in every canonical δ-case under two encodings.
@@ -54,7 +54,7 @@ It reproduces the three known finite counterexamples to Borsuk's conjecture buil
 | d | Points | Construction | Certified |
 |---|---|---|---|
 | 65 | 416 | A. Bondarenko, doi:10.1007/s00454-014-9579-4 (arXiv:1305.2584) | α = 5, b ≥ 84 |
-| 64 | 352 | T. Jenrich and A. E. Brouwer, doi:10.37236/4069 (arXiv:1308.0206) | α = 5, b ≥ 71 |
+| 64 | 352 | T. Jenrich and A. E. Brouwer, doi:10.37236/4069 (see also the preprint by T. Jenrich alone, arXiv:1308.0206) | α = 5, b ≥ 71 |
 | 63 | 321 | M. Grinsztajn, github.com/maaxgrin/borsuk-63-counterexample, commit cdcdbeac2e692b8641218c70ce9f414522e125e5 (committed 2026-05-27) | α = 5, b ≥ 65 |
 
 The three bundles hold 2,077 UNSAT proofs, all verified by `cake_lpr`, and 101 trivial anchors (about
@@ -69,6 +69,8 @@ regenerates and re-checks any bundle with a pinned CaDiCaL.
   confirmation), so d = 63 is specifically the finite / two-distance record. For the d = 9 entry we did a
   desk review only: source hygiene PASS and the formal statement is faithful; we did not build it and did
   not run Comparator (skipped under a single-core compute cap).
+- **Earlier certificate for the d = 63 set:** Konz published an exact-arithmetic certificate over Q and Q(√222) of the same 321-point set, cross-checked against an independent CP-SAT solve (web report nickk124.github.io/borsuk, Internet Archive snapshot, last updated 2026-12-11). The contribution here is the cake_lpr-verified L3 bundle format, not the certificate itself.
+- **Pipeline lineage:** certified SAT/Lean pipelines precede this tool: Kirchweger, Manrique and Szeider, SAT modulo symmetries with Lean (doi:10.1007/978-3-032-32589-1_8); Subercaseaux et al., formal verification of the empty hexagon number (ITP 2024, doi:10.4230/LIPIcs.ITP.2024.35); Li, Duggan, Bright and Ganesh, verified Ramsey R(3,8)/R(3,9) certificates (IJCAI 2025, doi:10.24963/ijcai.2025/292); Cruz-Filipe et al., LRAT (CADE 2017, doi:10.1007/978-3-319-63046-5_14).
 - **Prior work:** no prior independent cake_lpr-verified L3 certificate bundle for the d = 63 finite set
   was found in dated searches of arXiv, Zenodo, and GitHub (December 18, 2026); absence of a hit does not
   establish global priority.

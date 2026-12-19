@@ -19,6 +19,13 @@ Keven Crick.
   arithmetic progressions.
 \newblock Zenodo, \url{https://doi.org/10.5281/zenodo.25375106}, December 2026.
 
+\bibitem{cruzfilipe2017lrat}
+Luis Cruz-Filipe, Marijn J.~H. Heule, Warren~A. Hunt, Matt Kaufmann, and Peter
+  Schneider-Kamp.
+\newblock Efficient certified {RAT} verification.
+\newblock In {\em Automated Deduction -- CADE 26}, Lecture Notes in Computer
+  Science, 2017.
+
 \bibitem{moura2021lean4}
 Leonardo de~Moura and Sebastian Ullrich.
 \newblock The {Lean~4} theorem prover and programming language.
@@ -33,11 +40,30 @@ Max Grinsztajn.
   \texttt{cdcdbeac2e692b8641218c70ce9f414522e125e5}, 2026.
 \newblock Committed 2026-05-27.
 
+\bibitem{jenrich2013arxiv}
+Thomas Jenrich.
+\newblock A 64-dimensional two-distance counterexample to {B}orsuk's
+  conjecture.
+\newblock arXiv:1308.0206, \url{https://arxiv.org/abs/1308.0206}, August 2013.
+
 \bibitem{jenrich2014borsuk64}
 Thomas Jenrich and Andries~E. Brouwer.
 \newblock A 64-dimensional counterexample to {B}orsuk's conjecture.
 \newblock {\em The Electronic Journal of Combinatorics}, 21(4):P4.29, 2014.
-\newblock arXiv:1308.0206.
+
+\bibitem{kirchweger2026smslean}
+Markus Kirchweger, Tom{\'a}{\v s} Manrique, and Stefan Szeider.
+\newblock Formally verified graph generation with {SAT} modulo symmetries and
+  {Lean}.
+\newblock In {\em Automated Reasoning}, Lecture Notes in Computer Science.
+  Springer, 2026.
+
+\bibitem{li2025ijcai}
+Curtis Li, Samuel Duggan, Curtis Bright, and Vijay Ganesh.
+\newblock Verified certificates via {SAT} and computer algebra systems for the
+  {Ramsey} {R}(3,8) and {R}(3,9) problems.
+\newblock In {\em Proceedings of the Thirty-Fourth International Joint
+  Conference on Artificial Intelligence (IJCAI)}, 2025.
 
 \bibitem{morris2026erdosrogers}
 Robert Morris, Julian Sahasrabudhe, and Jacques Verstra{\"e}te.
@@ -49,6 +75,12 @@ Robert Morris, Julian Sahasrabudhe, and Jacques Verstra{\"e}te.
 \newblock Sequence {A403071}: The {Erd{\H{o}}s--Rogers} function $f_{3,4}(n)$.
 \newblock The On-Line Encyclopedia of Integer Sequences,
   \url{https://oeis.org/A403071}, 2026.
+
+\bibitem{subercaseaux2024hexagon}
+Bernardo Subercaseaux, Wojciech Nawrocki, James Gallicchio, Cayden Codel, Mario
+  Carneiro, and Marijn J.~H. Heule.
+\newblock Formal verification of the empty hexagon number.
+\newblock In {\em Interactive Theorem Proving (ITP 2024)}, LIPIcs, 2024.
 
 \bibitem{tan2021cakelpr}
 Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen.
